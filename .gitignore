@@ -1,0 +1,6 @@
+# 生成物とログは公開 repo に入れない
+*.html
+*.jsonl
+!tests/fixtures/**/*.jsonl
+*.png
+__pycache__/

@@ -1,0 +1,2 @@
+{"type":"user","sessionId":"s1","timestamp":"2026-12-01T01:10:00Z","cwd":"/Users/someone/work/app","isSidechain":true,"message":{"role":"user","content":"サブエージェントへの依頼"}}
+{"type":"assistant","sessionId":"s1","timestamp":"2026-12-01T01:10:05Z","cwd":"/Users/someone/work/app","isSidechain":true,"message":{"id":"m3","role":"assistant","usage":{"input_tokens":7,"output_tokens":3,"cache_creation_input_tokens":0,"cache_read_input_tokens":0},"content":[{"type":"tool_use","id":"t4","name":"Read","input":{"file_path":"/x"}}]}}
