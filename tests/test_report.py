@@ -34,6 +34,10 @@ class AggregateTest(unittest.TestCase):
     def test_mask(self):
         self.assertEqual(report.mask(f"cat {report.HOME}/x TOKEN=abc"), "cat ~/x TOKEN=***")
 
+    def test_keywords_drop_tokens(self):
+        text = "テスト sk-ant-api03-abc ghp_abcdef gho_abcdef AKIAABCDEFGHIJKLMNOP xoxb-123-abc " + "a" * 40
+        self.assertEqual(report.keywords(text), ["テスト"])
+
 
 if __name__ == "__main__":
     unittest.main()

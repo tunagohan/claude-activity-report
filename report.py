@@ -38,6 +38,8 @@ NOT_HUMAN_PREFIX = ("<", "This session is being continued", "Stop hook feedback"
 PATH_RE = re.compile(r"https?://\S+|[~/][\w./\-]+")
 IDLE_GAP = timedelta(minutes=30)  # これより長い間隔は離席とみなし、稼働時間に数えない
 
+SECRET_PREFIX = ("sk-", "ghp_", "gho_", "akia", "xox")  # API キー・トークンの接頭辞（小文字で比べる）
+
 STOPWORDS = set("the and for this that with from you are have not but ください してほしい ほしい こと もの ため".split())
 
 
@@ -97,7 +99,8 @@ def keywords(text):
     """日本語向けの簡易キーワード抽出。カタカナ・漢字の連続と英単語を拾う（形態素解析の代わり）。"""
     text = PATH_RE.sub(" ", text)
     words = re.findall(r"[ァ-ヴー]{2,}|[一-龥々]{2,}|[A-Za-z][A-Za-z0-9_\-]{2,}", text)
-    return [w.lower() for w in words if w.lower() not in STOPWORDS and not w.startswith("-")]
+    words = [w.lower() for w in words if len(w) < 32 and not w.lower().startswith(SECRET_PREFIX)]  # トークンらしき語は捨てる
+    return [w for w in words if w not in STOPWORDS and not w.startswith("-")]
 
 
 def normalize(text):
@@ -392,7 +395,7 @@ def render(s):
     parts.append('<div class="panel"><h3>繰り返された指示</h3><div class="muted">パス・数字を潰した先頭 40 文字が一致するものを束ねる。</div>'
                  + (table(["指示（先頭）", "回数"], rep_rows, numeric=(1,)) if rep_rows else "<p>なし</p>") + "</div>")
     parts.append('<div class="panel"><h3>頻出キーワード</h3><div class="muted">指示ごとに 1 回として数える。</div>'
-                 + hbars(s["keywords"][:30], s["human_count"]).replace("<th class=\"\">名前", "<th>キーワード") + "</div>")
+                 + hbars([(mask(k), n) for k, n in s["keywords"][:30]], s["human_count"]).replace("<th class=\"\">名前", "<th>キーワード") + "</div>")
 
     parts.append("<h2>エラーパターン（修正・やり直し・意図ズレ）</h2>")
     hits = Counter(e["hit"].lower() for e in s["errors"])
