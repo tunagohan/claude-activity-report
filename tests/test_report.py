@@ -29,6 +29,7 @@ class AggregateTest(unittest.TestCase):
         self.assertEqual(s["repeated"], [("テストを書いてほしい", 2)])
         self.assertEqual(s["long_sessions"][0]["msgs"], 5)
         self.assertEqual(s["long_sessions"][0]["active"].total_seconds(), 9)  # 30 分以上の間隔は数えない
+        self.assertIn("<svg", report.render(s))
 
     def test_mask(self):
         self.assertEqual(report.mask(f"cat {report.HOME}/x TOKEN=abc"), "cat ~/x TOKEN=***")
