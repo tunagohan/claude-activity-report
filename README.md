@@ -4,6 +4,8 @@ Claude Code のローカルログ（`~/.claude/projects`）から活動を集計
 
 Python 3.8 以上の標準ライブラリだけで動く。追加のインストールは不要。
 
+分析項目は [a1yama/claude-activity-dashboard](https://github.com/a1yama/claude-activity-dashboard) を参考にした（コードは独自に実装）。
+
 ## 使い方
 
 ```sh
