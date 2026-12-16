@@ -58,3 +58,7 @@ python3 report.py --exclude /tmp/  # cwd にこの文字列を含むログを除
 ```sh
 python3 -m unittest discover tests
 ```
+
+## ライセンス
+
+MIT。[LICENSE](LICENSE) を参照。
