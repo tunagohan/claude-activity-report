@@ -4,3 +4,5 @@
 !tests/fixtures/**/*.jsonl
 *.png
 __pycache__/
+.DS_Store
+.venv/
