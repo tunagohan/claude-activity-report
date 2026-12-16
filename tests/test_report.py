@@ -34,6 +34,9 @@ class AggregateTest(unittest.TestCase):
     def test_mask(self):
         self.assertEqual(report.mask(f"cat {report.HOME}/x TOKEN=abc"), "cat ~/x TOKEN=***")
 
+    def test_mask_home_and_aws_key(self):
+        self.assertEqual(report.mask("ls /home/someone/x AKIAABCDEFGHIJKLMNOP"), "ls ~/x ***")
+
     def test_mask_authorization(self):
         self.assertEqual(report.mask("Authorization: Bearer abc.def"), "Authorization: Bearer ***")
         self.assertEqual(report.mask("authorization: basic dXNlcjpwYXNz"), "authorization: basic ***")

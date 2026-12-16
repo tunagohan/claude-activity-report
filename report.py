@@ -46,8 +46,9 @@ STOPWORDS = set("the and for this that with from you are have not but くださ�
 def mask(text, limit=80):
     """公開前提なので、ホームのパスや秘密っぽい値を伏せ、短く切る。"""
     text = text.replace(HOME, "~")
-    text = re.sub(r"/Users/[^/\s]+", "~", text)
+    text = re.sub(r"/(?:Users|home)/[^/\s]+", "~", text)
     text = re.sub(r"(?i)((?:token|secret|password|passwd|api[_-]?key|auth)[\w-]*\s*[=:]\s*(?:(?:Bearer|Basic)\s+)?)\S+", r"\1***", text)
+    text = re.sub(r"AKIA[0-9A-Z]{16}", "***", text)  # AWS のアクセスキー ID は 20 文字なので下の長さ判定に掛からない
     text = re.sub(r"[A-Za-z0-9+/_\-]{32,}", "***", text)
     text = " ".join(text.split())
     return text if len(text) <= limit else text[: limit - 1] + "…"
